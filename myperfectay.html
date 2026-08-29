@@ -1,0 +1,876 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Perfect Day</title>
+
+<style>
+body{
+    font-family:Verdana,sans-serif;
+    color:#4a3428;
+    background:#f3e4cc;
+    margin:0;
+    scroll-behavior:smooth;
+}
+
+h1,h2,h3{
+    color:#8b6249;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+}
+
+/* Progress box */
+.progress-box{
+    position:fixed;
+    top:10px;
+    right:10px;
+    background:#fff6ea;
+    border:2px solid #c98f5e;
+    border-radius:10px;
+    padding:6px 10px;
+    z-index:10;
+}
+
+.progress-track{
+    width:80px;
+    height:10px;
+    background:#e6d6bf;
+    border:1px solid #a97c55;
+    margin-top:3px;
+}
+
+.progress-fill{
+    height:100%;
+    width:0%;
+    background:#c98f5e;
+}
+
+/* Main page */
+.page{
+    width:100%;
+    max-width:700px;
+    margin:0 auto;
+}
+
+/* Each section becomes a slide */
+.section{
+    min-height:100vh;
+    box-sizing:border-box;
+    padding:80px 25px 50px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    border-bottom:2px dashed #d8b98c;
+}
+
+/* Welcome */
+#welcomeSection{
+    text-align:center;
+}
+
+#welcomeSection h1{
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.subtitle,
+.page-subtitle{
+    color:#8a7057;
+}
+
+/* Buttons */
+.small-btn{
+    font-weight:bold;
+    font-size:14px;
+    padding:8px 15px;
+    margin:5px;
+    background:#fff6ea;
+    border:2px solid #c98f5e;
+    border-radius:15px;
+    color:#4a3428;
+}
+
+/* Activity cards */
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:10px;
+    margin-top:10px;
+}
+
+.card{
+    background:#fff6ea;
+    border:2px solid #d8b98c;
+    border-radius:10px;
+    padding:15px 8px;
+    transition:0.2s;
+}
+
+.card:hover{
+    transform:translateY(-3px);
+}
+
+.card-emoji{
+    font-size:26px;
+    display:block;
+}
+
+.card-name{
+    font-weight:bold;
+    display:block;
+}
+
+.card-tag{
+    font-size:11px;
+    color:#8a7057;
+}
+
+/* Mood */
+.mood-btn{
+    font-size:20px;
+    background:#fff6ea;
+    border:2px solid #d8b98c;
+    border-radius:50%;
+    width:42px;
+    height:42px;
+    margin:3px;
+}
+
+.mood-btn.picked{
+    border:3px solid #c98f5e;
+}
+
+.mood-msg{
+    font-size:13px;
+    font-weight:bold;
+    color:#a9643d;
+}
+
+/* Ideas */
+.idea-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:10px;
+    margin:10px 0;
+}
+
+.idea-box{
+    background:#fff6ea;
+    border:2px solid #d8b98c;
+    border-radius:10px;
+    padding:15px;
+    text-align:left;
+}
+
+.idea-label{
+    display:inline-block;
+    font-size:11px;
+    font-weight:bold;
+    background:#e8d3a9;
+    padding:3px 8px;
+    border-radius:10px;
+}
+
+/* To-do */
+.panel{
+    background:#fff6ea;
+    border:2px solid #d8b98c;
+    border-radius:10px;
+    padding:15px;
+    text-align:left;
+}
+
+.todo-row{
+    display:flex;
+    gap:5px;
+    margin-bottom:10px;
+}
+
+.todo-row input{
+    width:100%;
+    padding:6px 8px;
+    border:1px solid #c98f5e;
+    border-radius:6px;
+    box-sizing:border-box;
+}
+
+.todo-list{
+    list-style:none;
+    padding:0;
+}
+
+.todo-list li{
+    display:flex;
+    gap:6px;
+    background:#f4e3c8;
+    border-radius:6px;
+    padding:6px 8px;
+    margin-bottom:5px;
+}
+
+.todo-list li.done span{
+    text-decoration:line-through;
+    color:#8a7057;
+}
+
+.todo-list li span{
+    flex:1;
+}
+
+/* Summary */
+.summary-box{
+    background:#fff6ea;
+    border:2px solid #d8b98c;
+    border-radius:10px;
+    padding:15px;
+    text-align:left;
+    margin-bottom:12px;
+}
+
+.summary-box h4{
+    font-size:12px;
+    color:#8a7057;
+}
+
+/* Mobile */
+@media(max-width:500px){
+
+    .section{
+        padding:80px 15px 40px;
+    }
+
+    #welcomeSection h1{
+        font-size:32px;
+    }
+
+    .card-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- Progress -->
+<div class="progress-box">
+    Progress
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+</div>
+
+
+<div class="page">
+
+    <!-- SLIDE 1 -->
+    <div class="section" id="welcomeSection">
+
+        <h1>MY PERFECT DAY</h1>
+
+        <p class="subtitle" id="quoteText"></p>
+
+    </div>
+
+
+    <!-- SLIDE 2 -->
+    <div class="section" id="activitySection">
+
+        <h2>What are you doing right now?</h2>
+
+        <p class="page-subtitle">Pick your vibe.</p>
+
+        <div class="card-grid" id="activityGrid"></div>
+
+    </div>
+
+
+    <!-- SLIDE 3 -->
+    <div class="section" id="ideaSection">
+
+        <h2 id="ideaHeading">
+            Pick a vibe above to see your idea
+        </h2>
+
+        <p>What's your mood?</p>
+
+        <div id="moodRow"></div>
+
+        <p class="mood-msg" id="moodMsg"></p>
+
+        <div class="idea-grid" id="ideaGrid"></div>
+
+    </div>
+
+
+    <!-- SLIDE 4 -->
+    <div class="section" id="todoSection">
+
+        <h2>Build your perfect day</h2>
+
+        <div class="panel">
+
+            <h3>To-Do List</h3>
+
+            <div class="todo-row">
+
+                <input
+                    type="text"
+                    id="todoInput"
+                    placeholder="Type a task..."
+                >
+
+                <button class="small-btn" id="todoAddBtn">
+                    ADD
+                </button>
+
+            </div>
+
+            <ul class="todo-list" id="todoList"></ul>
+
+            <p id="todoCount"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SLIDE 5 -->
+    <div
+        class="section"
+        id="summarySection"
+        style="border-bottom:none"
+    >
+
+        <h2>Your perfect day</h2>
+
+        <div class="summary-box">
+
+            <h4>YOUR VIBE</h4>
+            <p id="summaryVibe">Not picked yet</p>
+
+            <h4>YOUR MOOD</h4>
+            <p id="summaryMood">Not picked yet</p>
+
+            <h4>YOUR IDEA</h4>
+            <p id="summaryMission">Pick a vibe above</p>
+
+        </div>
+
+
+        <div class="summary-box">
+
+            <h4>TO-DO LIST</h4>
+
+            <ul id="checklistTodos"></ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+
+/* Quotes */
+
+const quotes = [
+    "Today is yours to design.",
+    "A little spark can change the whole day.",
+    "Pause. Breathe. Let's make today better.",
+    "Small moments add up to a whole beautiful day.",
+    "Every perfect day starts with one small choice."
+];
+
+
+/* Activities */
+
+const activities = [
+
+    {
+        e:"📝",
+        n:"Journaling",
+        tag:"Get it out of your head",
+        c:"Write for 3 minutes without stopping.",
+        t:"Write 3 things that made you smile.",
+        p:"Write a letter to future-you."
+    },
+
+    {
+        e:"🎨",
+        n:"Painting",
+        tag:"Create something",
+        c:"Paint your mood in 3 colors.",
+        t:"Draw your dream bedroom.",
+        p:"Create a tiny sunset painting."
+    },
+
+    {
+        e:"💻",
+        n:"Coding",
+        tag:"Build something small",
+        c:"Build a tiny quote generator.",
+        t:"Add a hover effect to something.",
+        p:"Design your dream website."
+    },
+
+    {
+        e:"📱",
+        n:"Doomscrolling",
+        tag:"Let's escape the spiral",
+        c:"Set a 5-min timer, then reset.",
+        t:"Take 3 photos around you.",
+        p:"Swap scrolling for a short walk."
+    },
+
+    {
+        e:"🎧",
+        n:"Music",
+        tag:"Feel the sound",
+        c:"Listen to an old favorite song.",
+        t:"Match a song to your mood.",
+        p:"Make a soundtrack for today."
+    },
+
+    {
+        e:"📚",
+        n:"Reading",
+        tag:"Get lost in a page",
+        c:"Read one chapter somewhere cozy.",
+        t:"Write down your favorite line.",
+        p:"Start a new book today."
+    },
+
+    {
+        e:"🎮",
+        n:"Gaming",
+        tag:"Press start",
+        c:"Try a game you haven't played.",
+        t:"Set one small goal, finish it.",
+        p:"Have a mini game night."
+    },
+
+    {
+        e:"🍪",
+        n:"Snacking",
+        tag:"Treat yourself",
+        c:"Make a tiny snack plate.",
+        t:"Try a new snack combo.",
+        p:"Pair a snack with your show."
+    },
+
+    {
+        e:"🧩",
+        n:"Doing Nothing",
+        tag:"Just exist a bit",
+        c:"Sit in silence for 3 minutes.",
+        t:"Doodle without lifting your pen.",
+        p:"Do nothing on purpose."
+    },
+
+    {
+        e:"📸",
+        n:"Photos",
+        tag:"Capture the moment",
+        c:"Find 3 textures nearby.",
+        t:"Photograph the best light.",
+        p:"Take a tiny photo walk."
+    },
+
+    {
+        e:"🧶",
+        n:"Crafting",
+        tag:"Make something tiny",
+        c:"Make something with 3 materials.",
+        t:"Turn something old into new.",
+        p:"Make a small gift for future-you."
+    },
+
+    {
+        e:"🌱",
+        n:"Feeling Bored",
+        tag:"Let's fix that",
+        c:"Learn 3 facts about something.",
+        t:"Write a silly two-line poem.",
+        p:"Try one new thing today."
+    }
+
+];
+
+
+/* Moods */
+
+const moods = [
+
+    {
+        e:"😊",
+        l:"Happy",
+        m:"Love that energy!"
+    },
+
+    {
+        e:"😴",
+        l:"Sleepy",
+        m:"Slow days count too."
+    },
+
+    {
+        e:"😐",
+        l:"Meh",
+        m:"Let's find one small spark."
+    },
+
+    {
+        e:"😵",
+        l:"Overwhelmed",
+        m:"Let's slow it down."
+    },
+
+    {
+        e:"🤩",
+        l:"Excited",
+        m:"Let's make it unforgettable!"
+    },
+
+    {
+        e:"🥱",
+        l:"Bored",
+        m:"Let's fix that."
+    }
+
+];
+
+
+let currentActivity = null;
+let currentMood = null;
+let tasks = [];
+let progress = 0;
+
+
+/* Progress */
+
+function setProgress(v){
+
+    if(v > progress){
+
+        progress = v;
+
+        $("progressFill").style.width = v + "%";
+
+    }
+
+}
+
+
+/* Random quote */
+
+$("quoteText").textContent =
+    quotes[Math.floor(Math.random() * quotes.length)];
+
+
+/* Activity cards */
+
+const grid = $("activityGrid");
+
+activities.forEach(a => {
+
+    const card = document.createElement("button");
+
+    card.className = "card";
+
+    card.innerHTML = `
+        <span class="card-emoji">${a.e}</span>
+        <span class="card-name">${a.n}</span>
+        <span class="card-tag">${a.tag}</span>
+    `;
+
+    card.onclick = () => selectActivity(a);
+
+    grid.appendChild(card);
+
+});
+
+
+/* Select activity */
+
+function selectActivity(a){
+
+    currentActivity = a;
+
+    setProgress(50);
+
+    $("ideaHeading").textContent =
+        `Let's make your ${a.n} moment better ${a.e}`;
+
+    $("ideaGrid").innerHTML = `
+
+        <div class="idea-box">
+
+            <span class="idea-label">
+                Mini Challenge
+            </span>
+
+            <p>${a.c}</p>
+
+        </div>
+
+
+        <div class="idea-box">
+
+            <span class="idea-label">
+                Try This
+            </span>
+
+            <p>${a.t}</p>
+
+        </div>
+
+
+        <div class="idea-box">
+
+            <span class="idea-label">
+                Perfect-Day Idea
+            </span>
+
+            <p>${a.p}</p>
+
+        </div>
+
+    `;
+
+    updateSummary();
+
+}
+
+
+/* Mood buttons */
+
+const moodRow = $("moodRow");
+
+moods.forEach(m => {
+
+    const btn = document.createElement("button");
+
+    btn.className = "mood-btn";
+
+    btn.textContent = m.e;
+
+    btn.onclick = () => {
+
+        currentMood = m;
+
+        $("moodMsg").textContent =
+            `${m.e} ${m.l} - ${m.m}`;
+
+        document
+            .querySelectorAll(".mood-btn")
+            .forEach(b => b.classList.remove("picked"));
+
+        btn.classList.add("picked");
+
+        updateSummary();
+
+    };
+
+    moodRow.appendChild(btn);
+
+});
+
+
+/* Default tasks */
+
+function addDefaultTasks(){
+
+    tasks = [
+
+        "Finish my sketch",
+        "Read 10 pages",
+        "Clean my desk",
+        "Take a break"
+
+    ].map(t => ({
+        text:t,
+        done:false
+    }));
+
+}
+
+
+/* Render tasks */
+
+function renderTasks(){
+
+    const list = $("todoList");
+
+    list.innerHTML = "";
+
+    tasks.forEach((task,i) => {
+
+        const li = document.createElement("li");
+
+        if(task.done){
+
+            li.className = "done";
+
+        }
+
+        li.innerHTML = `
+
+            <input
+                type="checkbox"
+                ${task.done ? "checked" : ""}
+            >
+
+            <span>${task.text}</span>
+
+            <button class="small-btn">
+                x
+            </button>
+
+        `;
+
+
+        li.querySelector("input").onchange = e => {
+
+            tasks[i].done = e.target.checked;
+
+            renderTasks();
+
+        };
+
+
+        li.querySelector("button").onclick = () => {
+
+            tasks.splice(i,1);
+
+            renderTasks();
+
+        };
+
+
+        list.appendChild(li);
+
+    });
+
+
+    const done =
+        tasks.filter(t => t.done).length;
+
+    $("todoCount").textContent =
+        `${done} / ${tasks.length} tasks completed`;
+
+
+    if(tasks.length){
+
+        setProgress(80);
+
+    }
+
+    updateSummary();
+
+}
+
+
+/* Add task */
+
+$("todoAddBtn").onclick = () => {
+
+    const input = $("todoInput");
+
+    if(!input.value.trim()) return;
+
+    tasks.push({
+
+        text:input.value.trim(),
+        done:false
+
+    });
+
+    input.value = "";
+
+    renderTasks();
+
+};
+
+
+/* Enter key */
+
+$("todoInput").onkeydown = e => {
+
+    if(e.key === "Enter"){
+
+        $("todoAddBtn").click();
+
+    }
+
+};
+
+
+/* Summary */
+
+function updateSummary(){
+
+    $("summaryVibe").textContent =
+
+        currentActivity
+        ? `${currentActivity.e} ${currentActivity.n}`
+        : "Not picked yet";
+
+
+    $("summaryMood").textContent =
+
+        currentMood
+        ? `${currentMood.e} ${currentMood.l}`
+        : "Not picked yet";
+
+
+    $("summaryMission").textContent =
+
+        currentActivity
+        ? currentActivity.p
+        : "Pick a vibe above";
+
+
+    $("checklistTodos").innerHTML =
+
+        tasks.map(t =>
+            `<li>${t.text}${t.done ? " (done)" : ""}</li>`
+        ).join("")
+
+        || "<li>None added</li>";
+
+
+    if(
+        currentActivity &&
+        currentMood &&
+        tasks.length
+    ){
+
+        setProgress(100);
+
+    }
+
+}
+
+
+/* Start */
+
+addDefaultTasks();
+
+renderTasks();
+
+</script>
+
+</body>
+</html>
+```
